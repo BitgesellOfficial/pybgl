@@ -12,7 +12,7 @@ Python library for Bitgesell.
 Current version is 3.0.
 
 
-.. _GitHub: https://github.com/bitaps-com/pybgl
+.. _GitHub: https://github.com/BitgesellOfficial/pybgl
 
 
 Key Features
@@ -33,7 +33,7 @@ Quick library Installation
 
 .. code-block:: bash
 
-   $ git clone git://github.com/bitaps-com/pybgl
+   $ git clone https://github.com/BitgesellOfficial/pybgl.git
    $ cd pybgl
    $ python3 setup.py install
 
@@ -70,7 +70,7 @@ Source code
 The project is hosted on GitHub_
 
 Please feel free to file an issue on the `bug tracker
-<https://github.com/bitaps-com/pybgl/issues>`_ if you have found a bug
+<https://github.com/BitgesellOfficial/pybgl/issues>`_ if you have found a bug
 or have some suggestion in order to improve the library.
 
 

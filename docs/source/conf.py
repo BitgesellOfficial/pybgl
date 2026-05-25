@@ -113,7 +113,7 @@ html_theme_options = {
     'description': ' ',
     'github_banner': True,
     'github_button': True,
-    'github_user': 'bitaps-com',
+    'github_user': 'BitgesellOfficial',
     'github_repo': 'pybgl',
     'page_width': '1100px',
     'caption_font_family': "sans-serif",
