@@ -89,6 +89,10 @@ def _interpolation(points, x=0):
 def split_secret(threshold, total,  secret):
     if not isinstance(secret, bytes):
         raise TypeError("Secret as byte string required")
+    if threshold < 2:
+        raise ValueError("threshold >= 2")
+    if total < threshold:
+        raise ValueError("total shares >= threshold")
     if threshold > 255:
         raise ValueError("threshold <= 255")
     if total > 255:
