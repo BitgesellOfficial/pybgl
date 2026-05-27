@@ -58,6 +58,13 @@ class IntegerFunctionsTests(unittest.TestCase):
             self.assertEqual(s, secret)
         print("Shamir secret sharing OK")
 
+    def test_split_secret_rejects_invalid_thresholds(self):
+        secret = b"wtw5heywrhsrhrtht"
+
+        for threshold, total in ((0, 3), (1, 3), (4, 3), (2, 0)):
+            with self.assertRaises(ValueError):
+                shamir.split_secret(threshold, total, secret)
+
     def test_mnemonic_secrets(self):
         m = entropy_to_mnemonic(generate_entropy())
         k = split_mnemonic(m, 3, 5)
@@ -73,7 +80,6 @@ class IntegerFunctionsTests(unittest.TestCase):
                 b[q] = shares[q]
             self.assertEqual(m, combine_mnemonic(b))
         print("Mnenmonic + Shamir secret sharing OK")
-
 
 
 
