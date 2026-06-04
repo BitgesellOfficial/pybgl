@@ -29,6 +29,8 @@ class BlockDeserializeTests(unittest.TestCase):
                 "MwTCi7Fuyv7TYpu5zgDFB4UFE"
         xpub = "xpub661MyMwAqRbcFC24Shs4npxEUmtjTXMvNyEdV1t7oV1aEKw7zCH73cN8bWyUWRUNzJ6NyVssfhZziyTUFB6" \
                "J3HQkd9xe9GGzk1rMK81JL4b"
+        self.assertEqual(is_xprivate_key_valid(xpriv), True)
+        self.assertEqual(is_xprivate_key_valid(xpriv[:-1] + "F"), False)
         self.assertEqual(xprivate_to_xpublic_key(xpriv), xpub)
         self.assertEqual(private_from_xprivate_key(xpriv), "L2VnL3zxnNE1jRSemyP7U6PvWuNLvuV5iMJdc2RJGALjZ6HYik7y")
         self.assertEqual(public_from_xpublic_key(xpub),

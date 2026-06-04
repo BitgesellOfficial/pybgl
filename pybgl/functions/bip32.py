@@ -254,7 +254,7 @@ def is_xprivate_key_valid(key):
     """
     if isinstance(key, str):
         try:
-            key = decode_base58(key, checksum=True)
+            key = decode_base58(key, verify_checksum=True)
         except:
             try:
                 key = bytes.fromhex(key)
@@ -392,4 +392,3 @@ def bip32_xkey_to_path_xkey(key, path_type, base58=True, hex=False):
         return encode_base58(key, checksum = True)
     else:
         return key
-
