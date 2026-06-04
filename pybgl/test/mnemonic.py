@@ -37,3 +37,12 @@ class BlockDeserializeTests(unittest.TestCase):
             e = generate_entropy()
             m = entropy_to_mnemonic(e)
             self.assertEqual(e, mnemonic_to_entropy(m))
+
+    def test_public_from_xpublic_key_rejects_bad_checksum(self):
+        xpub = "xpub661MyMwAqRbcFC24Shs4npxEUmtjTXMvNyEdV1t7oV1aEKw7zCH73cN8bWyUWRUNzJ6NyVssfhZziyTUFB6" \
+               "J3HQkd9xe9GGzk1rMK81JL4b"
+        invalid_checksum_xpub = xpub[:-1] + "1"
+
+        self.assertFalse(is_xpublic_key_valid(invalid_checksum_xpub))
+        with self.assertRaises(Exception):
+            public_from_xpublic_key(invalid_checksum_xpub)

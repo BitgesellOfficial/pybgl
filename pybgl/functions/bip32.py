@@ -195,7 +195,7 @@ def public_from_xpublic_key(xpublic_key, hex=True):
         if len(xpublic_key) == 156:
             xpublic_key = bytes.fromhex(xpublic_key)
         else:
-            xpublic_key = decode_base58(xpublic_key, checksum=True)
+            xpublic_key = decode_base58(xpublic_key, verify_checksum=True)
     if not isinstance(xpublic_key, bytes):
         raise TypeError("xpublic_key should be HEX, Base58 or bytes string")
     if xpublic_key[:4] not in [MAINNET_XPUBLIC_KEY_PREFIX,
