@@ -32,6 +32,12 @@ class ScriptFunctionsTests(unittest.TestCase):
         self.assertEqual(parse_script(b"\x00\x13" + b"\x11" * 20)["type"], "NON_STANDARD")
         self.assertEqual(parse_script(b"\x00\x21" + b"\x22" * 32)["type"], "NON_STANDARD")
 
+    def test_standard_address_push_length(self):
+        self.assertEqual(parse_script(b"\x76\xa9\x14" + b"\x11" * 20 + b"\x88\xac")["type"], "P2PKH")
+        self.assertEqual(parse_script(b"\xa9\x14" + b"\x22" * 20 + b"\x87")["type"], "P2SH")
+        self.assertEqual(parse_script(b"\x76\xa9\x13" + b"\x11" * 20 + b"\x88\xac")["type"], "NON_STANDARD")
+        self.assertEqual(parse_script(b"\xa9\x13" + b"\x22" * 20 + b"\x87")["type"], "NON_STANDARD")
+
 
     def test_op_return_parse(self):
         self.assertEqual(parse_script(OP_RETURN + b"\x00")["type"], "NULL_DATA")

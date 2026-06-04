@@ -42,10 +42,12 @@ def parse_script(script, segwit=True):
             return {"nType": 6, "type": "P2WSH", "reqSigs": None, "addressHash": script[2:]}
     if l == 25 and \
        script[:2] == b"\x76\xa9" and \
+       script[2] == 20 and \
        script[-2:] == b"\x88\xac":
         return {"nType": 0, "type": "P2PKH", "reqSigs": 1, "addressHash": script[3:-2]}
     if l == 23 and \
        script[0] == 169 and \
+       script[1] == 20 and \
        script[-1] == 135:
         return {"nType": 1, "type": "P2SH", "reqSigs": None, "addressHash": script[2:-1]}
     if l == 67 and script[-1] == 172:
