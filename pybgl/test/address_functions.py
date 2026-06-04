@@ -27,6 +27,9 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(functions.private_key_to_wif(p, compressed=0, testnet=1), put)
 
     def test_is_WIF_valid(self):
+        p = unhexlify("ceda1ae4286015d45ec5147fe3f63e9377ccd6d4e98bcf0847df9937da1944a4")
+        invalid_prefix = b'\x81' + p
+        short_key = b'\x80' + p[:31]
         self.assertEqual(functions.is_wif_valid("L49obCXV7fGz2YRzLCSJgeZBYmGeBbKPT7xiehUeYX2S4URkPFZX"), 1)
         self.assertEqual(functions.is_wif_valid("5KPPLXhtga99qqMceRo4Z6LXV3Kx6a9hRx3ez2U7EwP5KZfy2Wf"), 1)
         self.assertEqual(functions.is_wif_valid("5KPPLXhtga99qqMcWRo4Z6LXV3Kx6a9hRx3ez2U7EwP5KZfy2Wf"), 0)
@@ -34,6 +37,10 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(functions.is_wif_valid("cUWo47XLYiyFByuFicFS3y4FAza3r3R5XA7Bm7wA3dgSKDYox7h6"), 1)
         self.assertEqual(functions.is_wif_valid("cUWo47XLYiyByuFicFS3y4FAza3r3R5XA7Bm7wA3dgSKDYox7h6"), 0)
         self.assertEqual(functions.is_wif_valid("KwntMbt59tTsj8xqpqYqRRWufyjGunvhSyeMo3NTYpFYzZfwvuEr"), 0)
+        self.assertEqual(functions.is_wif_valid(functions.encode_base58(
+            invalid_prefix + functions.double_sha256(invalid_prefix)[:4])), 0)
+        self.assertEqual(functions.is_wif_valid(functions.encode_base58(
+            short_key + functions.double_sha256(short_key)[:4])), 0)
 
     def test_WIF_to_private_key(self):
         p = "ceda1ae4286015d45ec5147fe3f63e9377ccd6d4e98bcf0847df9937da1944a4"
