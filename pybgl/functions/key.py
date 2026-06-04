@@ -6,6 +6,16 @@ bytes_from_hex = bytes.fromhex
 from pybgl.crypto import __secp256k1_ec_pubkey_create__
 
 
+def _is_wif_payload_valid(h):
+    if len(h) == 37:
+        return h[:1] in (MAINNET_PRIVATE_KEY_BYTE_PREFIX,
+                         TESTNET_PRIVATE_KEY_BYTE_PREFIX)
+    if len(h) == 38:
+        return h[:1] in (MAINNET_PRIVATE_KEY_BYTE_PREFIX,
+                         TESTNET_PRIVATE_KEY_BYTE_PREFIX) and h[33] == 1
+    return False
+
+
 def create_private_key(compressed=True, testnet=False, wif=None, hex=None):
     """
     Create private key
@@ -67,6 +77,8 @@ def wif_to_private_key(h, hex=True):
     h = decode_base58(h)
     if double_sha256(h[:-4])[:4] != h[-4:]:
         raise TypeError("invalid wif key")
+    if not _is_wif_payload_valid(h):
+        raise TypeError("invalid wif key")
     return h[1:33].hex() if hex else h[1:33]
 
 
@@ -77,7 +89,7 @@ def is_wif_valid(wif):
     :param wif: private key in WIF format string.
     :return: boolean.
     """
-    if not isinstance(wif, str):
+    if not isinstance(wif, str) or not wif:
         return False
     if wif[0] not in PRIVATE_KEY_PREFIX_LIST:
         return False
@@ -86,11 +98,7 @@ def is_wif_valid(wif):
     except:
         return False
     checksum = h[-4:]
-    if wif[0] in (MAINNET_PRIVATE_KEY_UNCOMPRESSED_PREFIX,
-                  TESTNET_PRIVATE_KEY_UNCOMPRESSED_PREFIX):
-        if len(h) != 37:
-            return False
-    elif len(h) != 38:
+    if not _is_wif_payload_valid(h):
         return False
     if double_sha256(h[:-4])[:4] != checksum:
         return False

@@ -33,6 +33,7 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(functions.is_wif_valid("93A1vGXSGoDHotruGmgyRgtV8hgfFjgtmtuc4epcag886W9d44L"), 1)
         self.assertEqual(functions.is_wif_valid("cUWo47XLYiyFByuFicFS3y4FAza3r3R5XA7Bm7wA3dgSKDYox7h6"), 1)
         self.assertEqual(functions.is_wif_valid("cUWo47XLYiyByuFicFS3y4FAza3r3R5XA7Bm7wA3dgSKDYox7h6"), 0)
+        self.assertEqual(functions.is_wif_valid("KwntMbt59tTsj8xqpqYqRRWufyjGunvhSyeMo3NTYpFYzZfwvuEr"), 0)
 
     def test_WIF_to_private_key(self):
         p = "ceda1ae4286015d45ec5147fe3f63e9377ccd6d4e98bcf0847df9937da1944a4"
@@ -46,6 +47,10 @@ class AddressFunctionsTests(unittest.TestCase):
                                                   hex=1),p)
         self.assertEqual(functions.wif_to_private_key("cUWo47XLYiyFByuFicFS3y4FAza3r3R5XA7Bm7wA3dgSKDYox7h6",
                                                   hex=1),p)
+        self.assertRaises(TypeError, functions.wif_to_private_key,
+                          "KwntMbt59tTsj8xqpqYqRRWufyjGunvhSyeMo3NTYpFYzZfwvuEr")
+        self.assertRaises(TypeError, functions.wif_to_private_key,
+                          "18WwpJCixn9cKe3jAyXvxNeo5JrBFKj43ULkUeTfeLMqP8kqE7")
 
     def test_create_private_key(self):
         p = functions.create_private_key(wif=0)
@@ -539,4 +544,3 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(k["type"],"NON_STANDARD")
         self.assertEqual(k["nType"],7)
         self.assertEqual(k["reqSigs"],20)
-
