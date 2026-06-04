@@ -104,9 +104,15 @@ def address_to_hash(address, hex=True):
     :return: script in HEX or bytes string.
     """
     if address[0] in ADDRESS_PREFIX_LIST:
-        h = decode_base58(address)[1:-4]
+        h = decode_base58(address)
+        if len(h) != 25 or sha3_256(h[:-4])[:4] != h[-4:]:
+            return None
+        h = h[1:-4]
     elif address.split("1")[0] in (MAINNET_SEGWIT_ADDRESS_PREFIX,
                          TESTNET_SEGWIT_ADDRESS_PREFIX):
+        testnet = address.split("1")[0].lower() == TESTNET_SEGWIT_ADDRESS_PREFIX
+        if not is_address_valid(address, testnet=testnet):
+            return None
         address = address.split("1")[1]
         h = rebase_5_to_8(rebase_32_to_5(address)[1:-6], False)
     else:
@@ -173,12 +179,15 @@ def address_to_script(address, hex=False):
     """
     if not isinstance(address, str):
         raise TypeError("address invalid")
+    h = address_to_hash(address, hex=False)
+    if h is None:
+        raise ValueError("address invalid")
 
     if address[0] in (TESTNET_SCRIPT_ADDRESS_PREFIX,
                       MAINNET_SCRIPT_ADDRESS_PREFIX):
         s = [OP_HASH160,
              b'\x14',
-             address_to_hash(address, hex=False),
+             h,
              OP_EQUAL]
     elif address[0] in (MAINNET_ADDRESS_PREFIX,
                         TESTNET_ADDRESS_PREFIX,
@@ -186,12 +195,11 @@ def address_to_script(address, hex=False):
         s = [OP_DUP,
              OP_HASH160,
              b'\x14',
-             address_to_hash(address, hex=False),
+             h,
              OP_EQUALVERIFY,
              OP_CHECKSIG]
     elif (address[:3] == MAINNET_SEGWIT_ADDRESS_PREFIX) \
          or (address[:4] == TESTNET_SEGWIT_ADDRESS_PREFIX):
-        h = address_to_hash(address, hex=False)
         s = [OP_0,
              bytes([len(h)]),
              h]

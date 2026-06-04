@@ -105,6 +105,8 @@ class AddressFunctionsTests(unittest.TestCase):
         h = "14c14c8d26acbea970757b78e6429ad05a6ac6bb"
         self.assertEqual(functions.address_to_hash("33am12q3Bncnn3BfvLYHczyv23Sq2Wbwjw", 1), h)
         self.assertEqual(functions.address_to_hash("2Mu8y4mm4oF88yppDbUAAEwyBEPezrx7CLh", 1), h)
+        self.assertEqual(functions.address_to_hash("1Fs2Xqrk4P2XADaJeZWykaGXJ2HEb6RyT1", 1), None)
+        self.assertEqual(functions.address_to_hash("bc1qrp33g0q5c5txsp8arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3", 1), None)
 
     def test_address_type(self):
         self.assertEqual(functions.address_type("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"), 'P2WPKH')
@@ -172,6 +174,8 @@ class AddressFunctionsTests(unittest.TestCase):
                          "0014751e76e8199196d454941c45d1b3a323f1433bd6")
         self.assertEqual(functions.address_to_script("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4", 1),
                          "0014751e76e8199196d454941c45d1b3a323f1433bd6")
+        with self.assertRaises(ValueError):
+            functions.address_to_script("1Fs2Xqrk4P2XADaJeZWykaGXJ2HEb6RyT1", 1)
 
     def test_parse_script(self):
 
