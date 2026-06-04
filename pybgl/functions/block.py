@@ -248,11 +248,14 @@ def bits_to_target(bits):
     if type(bits) == str:
         bits = bytes_from_hex(bits)
     if type(bits) == bytes:
-        return int_from_bytes(bits[1:], 'big') * (2 ** (8 * (bits[0] - 3)))
+        shift = bits[0]
+        mantissa = int_from_bytes(bits[1:], 'big')
     else:
         shift = bits >> 24
-        target = (bits & 0xffffff) * (1 << (8 * (shift - 3)))
-        return target
+        mantissa = bits & 0xffffff
+    if shift <= 3:
+        return mantissa >> (8 * (3 - shift))
+    return mantissa << (8 * (shift - 3))
 
 def target_to_difficulty(target):
     """
@@ -280,5 +283,4 @@ def difficulty_to_target(difficulty):
     :return: float.
     """
     return int(0x00000000FFFF0000000000000000000000000000000000000000000000000000 / difficulty)
-
 

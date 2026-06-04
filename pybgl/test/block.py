@@ -589,6 +589,23 @@ block_a = """00000020358d4156e298db6a1158e7796d511e7c3076ab64fd10bed03c160000000
 
 
 
+class BlockFunctionTests(unittest.TestCase):
+
+    def test_bits_to_target_decodes_compact_targets(self):
+        self.assertEqual(
+            bits_to_target(0x1d00ffff),
+            0xffff << (8 * (0x1d - 3))
+        )
+        self.assertEqual(
+            bits_to_target(bytes.fromhex("1d00ffff")),
+            0xffff << (8 * (0x1d - 3))
+        )
+        self.assertEqual(bits_to_target(0x03008000), 0x8000)
+        self.assertEqual(bits_to_target(0x02008000), 0x80)
+        self.assertEqual(bits_to_target(bytes.fromhex("02008000")), 0x80)
+        self.assertIs(type(bits_to_target(bytes.fromhex("02008000"))), int)
+
+
 class BlockDeserializeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
