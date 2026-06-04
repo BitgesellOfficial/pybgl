@@ -129,8 +129,8 @@ def address_type(address, num=False):
                         TESTNET_ADDRESS_PREFIX,
                         TESTNET_ADDRESS_PREFIX_2):
         t = 'P2PKH'
-    elif address[:3] in (MAINNET_SEGWIT_ADDRESS_PREFIX,
-                         TESTNET_SEGWIT_ADDRESS_PREFIX):
+    elif (address[:len(MAINNET_SEGWIT_ADDRESS_PREFIX)] == MAINNET_SEGWIT_ADDRESS_PREFIX) \
+         or (address[:len(TESTNET_SEGWIT_ADDRESS_PREFIX)] == TESTNET_SEGWIT_ADDRESS_PREFIX):
         if len(address) == 43:
             t = 'P2WPKH'
         elif len(address) == 63:

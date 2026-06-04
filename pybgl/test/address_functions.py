@@ -109,6 +109,8 @@ class AddressFunctionsTests(unittest.TestCase):
     def test_address_type(self):
         self.assertEqual(functions.address_type("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"), 'P2WPKH')
         self.assertEqual(functions.address_type("tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx"), 'P2WPKH')
+        self.assertEqual(functions.address_type("tbgl1" + "q" * 38), 'P2WPKH')
+        self.assertEqual(functions.address_type("tbgl1" + "q" * 58), 'P2WSH')
         self.assertEqual(functions.address_type("bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3"), 'P2WSH')
         self.assertEqual(functions.address_type("tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7"), 'P2WSH')
         self.assertEqual(functions.address_type("1Fs2Xqrk4P2XADaJeZWykaGXJ4HEb6RyT1"), 'P2PKH')
@@ -517,7 +519,6 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(k["nType"],7)
         self.assertEqual(k["reqSigs"],20)
 
-
         s = [
              HEX_OPCODE['OP_1'],
              '21',
@@ -539,4 +540,3 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(k["type"],"NON_STANDARD")
         self.assertEqual(k["nType"],7)
         self.assertEqual(k["reqSigs"],20)
-
