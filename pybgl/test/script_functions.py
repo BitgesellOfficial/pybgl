@@ -1,5 +1,6 @@
 import unittest
 import os, sys
+from io import BytesIO
 parentPath = os.path.abspath("..")
 if parentPath not in sys.path:
     sys.path.insert(0, parentPath)
@@ -53,3 +54,8 @@ class ScriptFunctionsTests(unittest.TestCase):
         self.assertEqual(parse_script(
             OP_RETURN + OP_PUSHDATA1 + b"\x51123456789012345678901234567890123456789012345678901234567890123456789012345678901")["type"],
                          "NULL_DATA_NON_STANDARD")
+
+    def test_read_opcode_truncated_pushdata_lengths(self):
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA1)), (OP_PUSHDATA1, None))
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA2 + b"\x01")), (OP_PUSHDATA2, None))
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA4 + b"\x01\x02\x03")), (OP_PUSHDATA4, None))

@@ -300,11 +300,20 @@ def read_opcode(stream):
     if b[0] <= 0x4b:
         return b, read(b[0])
     elif b == OP_PUSHDATA1:
-        return b, read(read(1)[0])
+        l = read(1)
+        if len(l) != 1:
+            return b, None
+        return b, read(l[0])
     elif b == OP_PUSHDATA2:
-        return b, read(unpack("<H", read(2))[0])
+        l = read(2)
+        if len(l) != 2:
+            return b, None
+        return b, read(unpack("<H", l)[0])
     elif b == OP_PUSHDATA4:
-        return b, read(unpack("<L", read(4))[0])
+        l = read(4)
+        if len(l) != 4:
+            return b, None
+        return b, read(unpack("<L", l)[0])
     else:
         return b, None
 
@@ -464,4 +473,3 @@ def parse_signature(sig):
     r =  sig[5:4+ len_r]
     s = sig[len_r + 6:-1]
     return r, s
-
