@@ -152,13 +152,13 @@ def address_net_type(address):
     if address[0] in (MAINNET_SCRIPT_ADDRESS_PREFIX,
                       MAINNET_ADDRESS_PREFIX):
         return "mainnet"
-    elif address[:3] == MAINNET_SEGWIT_ADDRESS_PREFIX:
+    elif address[:len(MAINNET_SEGWIT_ADDRESS_PREFIX) + 1] == "%s1" % MAINNET_SEGWIT_ADDRESS_PREFIX:
         return "mainnet"
     elif address[0] in (TESTNET_SCRIPT_ADDRESS_PREFIX,
                         TESTNET_ADDRESS_PREFIX,
                         TESTNET_ADDRESS_PREFIX_2):
         return "testnet"
-    elif address[:4] == TESTNET_SEGWIT_ADDRESS_PREFIX:
+    elif address[:len(TESTNET_SEGWIT_ADDRESS_PREFIX) + 1] == "%s1" % TESTNET_SEGWIT_ADDRESS_PREFIX:
         return "testnet"
     return None
 
@@ -189,8 +189,8 @@ def address_to_script(address, hex=False):
              address_to_hash(address, hex=False),
              OP_EQUALVERIFY,
              OP_CHECKSIG]
-    elif (address[:3] == MAINNET_SEGWIT_ADDRESS_PREFIX) \
-         or (address[:4] == TESTNET_SEGWIT_ADDRESS_PREFIX):
+    elif (address[:len(MAINNET_SEGWIT_ADDRESS_PREFIX) + 1] == "%s1" % MAINNET_SEGWIT_ADDRESS_PREFIX) \
+         or (address[:len(TESTNET_SEGWIT_ADDRESS_PREFIX) + 1] == "%s1" % TESTNET_SEGWIT_ADDRESS_PREFIX):
         h = address_to_hash(address, hex=False)
         s = [OP_0,
              bytes([len(h)]),

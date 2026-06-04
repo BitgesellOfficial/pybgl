@@ -125,6 +125,10 @@ class AddressFunctionsTests(unittest.TestCase):
     def test_address_net_type(self):
         self.assertEqual(functions.address_net_type("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"), 'mainnet')
         self.assertEqual(functions.address_net_type("tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx"), 'testnet')
+        self.assertEqual(functions.address_net_type("bgl1" + "q" * 38), 'mainnet')
+        self.assertEqual(functions.address_net_type("tbgl1" + "q" * 38), 'testnet')
+        self.assertEqual(functions.address_net_type("bglx" + "q" * 38), None)
+        self.assertEqual(functions.address_net_type("tbglx" + "q" * 38), None)
         self.assertEqual(functions.address_net_type("bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3"),
                          'mainnet')
         self.assertEqual(functions.address_net_type("tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7"),
@@ -178,6 +182,7 @@ class AddressFunctionsTests(unittest.TestCase):
                          "0014751e76e8199196d454941c45d1b3a323f1433bd6")
         self.assertEqual(functions.address_to_script("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4", 1),
                          "0014751e76e8199196d454941c45d1b3a323f1433bd6")
+        self.assertRaises(ValueError, functions.address_to_script, "tbglx" + "q" * 38)
 
     def test_parse_script(self):
 
