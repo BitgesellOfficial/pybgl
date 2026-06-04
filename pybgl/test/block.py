@@ -600,10 +600,15 @@ class BlockFunctionTests(unittest.TestCase):
             bits_to_target(bytes.fromhex("1d00ffff")),
             0xffff << (8 * (0x1d - 3))
         )
-        self.assertEqual(bits_to_target(0x03008000), 0x8000)
-        self.assertEqual(bits_to_target(0x02008000), 0x80)
-        self.assertEqual(bits_to_target(bytes.fromhex("02008000")), 0x80)
-        self.assertIs(type(bits_to_target(bytes.fromhex("02008000"))), int)
+        small_exponent_cases = (
+            (0x03008000, bytes.fromhex("03008000"), 0x008000, 3),
+            (0x02008000, bytes.fromhex("02008000"), 0x008000, 2),
+        )
+        for bits_int, bits_bytes, mantissa, exponent in small_exponent_cases:
+            expected = mantissa >> (8 * (3 - exponent))
+            self.assertEqual(bits_to_target(bits_int), expected)
+            self.assertEqual(bits_to_target(bits_bytes), expected)
+            self.assertIs(type(bits_to_target(bits_bytes)), int)
 
 
 class BlockDeserializeTests(unittest.TestCase):
