@@ -23,6 +23,8 @@ class BlockDeserializeTests(unittest.TestCase):
         self.assertEqual(mnemonic_to_entropy(mnemonic), entropy)
         self.assertEqual(is_mnemonic_checksum_valid(mnemonic), True)
         self.assertEqual(is_mnemonic_checksum_valid(
+            'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon'), False)
+        self.assertEqual(is_mnemonic_checksum_valid(
             'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon zzzzzz'), False)
         self.assertEqual(mnemonic_to_seed(mnemonic), seed)
         self.assertEqual(create_master_xprivate_key(seed),
