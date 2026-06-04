@@ -233,7 +233,7 @@ def merkle_root_from_branches(merkle_branches, coinbase_hash, hex=True):
         if type(h) == str:
             h = bytes_from_hex(h)
         merkle_root = double_sha256(merkle_root + h)
-    return bytes_from_hex(merkle_root) if not hex else merkle_root
+    return merkle_root.hex() if hex else merkle_root
 
 
 
@@ -280,5 +280,4 @@ def difficulty_to_target(difficulty):
     :return: float.
     """
     return int(0x00000000FFFF0000000000000000000000000000000000000000000000000000 / difficulty)
-
 
