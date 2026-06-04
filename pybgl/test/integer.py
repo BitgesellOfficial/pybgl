@@ -141,6 +141,11 @@ class IntegerFunctionsTests(unittest.TestCase):
             old_number = number
 
     def test_variable_integer(self):
+        with self.assertRaises(ValueError):
+            tools.int_to_var_int(-1)
+        with self.assertRaises(ValueError):
+            tools.var_int_len(-1)
+
         for i in range(0, 0xfd):
             self.assertEqual(tools.var_int_to_int((tools.int_to_var_int(i))), i)
             self.assertEqual(tools.var_int_len(i), len(tools.int_to_var_int(i)))
@@ -165,6 +170,5 @@ class IntegerFunctionsTests(unittest.TestCase):
             self.assertEqual(tools.var_int_to_int((tools.int_to_var_int(i))), i)
             self.assertEqual(len(tools.int_to_var_int(i)), 9)
             self.assertEqual(tools.var_int_len(i), len(tools.int_to_var_int(i)))
-
 
 

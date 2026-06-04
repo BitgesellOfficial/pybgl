@@ -112,6 +112,8 @@ def int_to_var_int(i):
     :param i: integer.
     :return: bytes.
     """
+    if i < 0:
+        raise ValueError("integer must be non-negative")
     if i < 0xfd:
         return pack('<B', i)
     if i <= 0xffff:
@@ -144,6 +146,8 @@ def var_int_len(n):
     :param n: integer.
     :return: integer.
     """
+    if n < 0:
+        raise ValueError("integer must be non-negative")
     if n <= 0xfc:
         return 1
     if n <= 0xffff:
