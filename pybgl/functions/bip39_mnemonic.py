@@ -132,6 +132,8 @@ def is_mnemonic_checksum_valid(mnemonic, language='english', word_list_dir=None,
     bit_size = word_count * 11
     chk_sum_bit_len = word_count * 11 % 32
     for w in mnemonic:
+        if w not in codes:
+            return False
         entropy_int = (entropy_int << 11) | codes[w]
     chk_sum = entropy_int & (2 ** chk_sum_bit_len - 1)
     entropy_int = entropy_int >> chk_sum_bit_len
@@ -209,6 +211,5 @@ def combine_mnemonic(shares, language='english', word_list_dir=None, word_list=N
     entropy = restore_secret(s)
     return entropy_to_mnemonic(entropy, language=language, word_list_dir=word_list_dir,
                                word_list=word_list)
-
 
 
