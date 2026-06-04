@@ -25,6 +25,9 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(functions.private_key_to_wif(p, compressed=0, testnet=0), pum)
         self.assertEqual(functions.private_key_to_wif(p, compressed=1, testnet=1), pct)
         self.assertEqual(functions.private_key_to_wif(p, compressed=0, testnet=1), put)
+        self.assertEqual(functions.private_key_to_wif(bytearray(unhexlify(p)), compressed=1, testnet=0), pcm)
+        with self.assertRaises(TypeError):
+            functions.private_key_to_wif(bytearray(unhexlify(p)[:-1]), compressed=1, testnet=0)
 
     def test_is_WIF_valid(self):
         self.assertEqual(functions.is_wif_valid("L49obCXV7fGz2YRzLCSJgeZBYmGeBbKPT7xiehUeYX2S4URkPFZX"), 1)
@@ -539,4 +542,3 @@ class AddressFunctionsTests(unittest.TestCase):
         self.assertEqual(k["type"],"NON_STANDARD")
         self.assertEqual(k["nType"],7)
         self.assertEqual(k["reqSigs"],20)
-

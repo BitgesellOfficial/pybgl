@@ -44,7 +44,9 @@ def private_key_to_wif(h, compressed=True, testnet=False):
     # compressed: 0x80 + [32-byte secret] + 0x01 + [4 bytes of Hash() previous 34 bytes], base58 encoded.
     if isinstance(h, str):
         h = bytes_from_hex(h)
-    if len(h) != 32 and isinstance(h, bytes):
+    elif isinstance(h, bytearray):
+        h = bytes(h)
+    if not isinstance(h, bytes) or len(h) != 32:
         raise TypeError("private key must be a 32 bytes or hex encoded string")
     if testnet:
         h = TESTNET_PRIVATE_KEY_BYTE_PREFIX + h
