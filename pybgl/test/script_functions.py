@@ -56,6 +56,11 @@ class ScriptFunctionsTests(unittest.TestCase):
                          "NULL_DATA_NON_STANDARD")
 
     def test_read_opcode_truncated_pushdata_lengths(self):
+        self.assertEqual(read_opcode(BytesIO(b"")), (None, None))
         self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA1)), (OP_PUSHDATA1, None))
         self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA2 + b"\x01")), (OP_PUSHDATA2, None))
         self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA4 + b"\x01\x02\x03")), (OP_PUSHDATA4, None))
+        self.assertEqual(read_opcode(BytesIO(b"\x02\x99")), (b"\x02", None))
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA1 + b"\x02\x99")), (OP_PUSHDATA1, None))
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA2 + b"\x02\x00\x99")), (OP_PUSHDATA2, None))
+        self.assertEqual(read_opcode(BytesIO(OP_PUSHDATA4 + b"\x02\x00\x00\x00\x99")), (OP_PUSHDATA4, None))

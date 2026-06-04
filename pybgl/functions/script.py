@@ -294,26 +294,31 @@ def get_multisig_public_keys(script, hex=False):
 
 def read_opcode(stream):
     read = stream.read
+
+    def read_push_data(length):
+        data = read(length)
+        return data if len(data) == length else None
+
     b = read(1)
     if not b:
         return None, None
     if b[0] <= 0x4b:
-        return b, read(b[0])
+        return b, read_push_data(b[0])
     elif b == OP_PUSHDATA1:
         l = read(1)
         if len(l) != 1:
             return b, None
-        return b, read(l[0])
+        return b, read_push_data(l[0])
     elif b == OP_PUSHDATA2:
         l = read(2)
         if len(l) != 2:
             return b, None
-        return b, read(unpack("<H", l)[0])
+        return b, read_push_data(unpack("<H", l)[0])
     elif b == OP_PUSHDATA4:
         l = read(4)
         if len(l) != 4:
             return b, None
-        return b, read(unpack("<L", l)[0])
+        return b, read_push_data(unpack("<L", l)[0])
     else:
         return b, None
 
