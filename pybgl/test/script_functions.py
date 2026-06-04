@@ -26,6 +26,13 @@ class ScriptFunctionsTests(unittest.TestCase):
                          "bc1qwqdg6squsna38e46795at95yu9atm8azzmyvckulcc7kytlcckxswvvzej")
 
 
+    def test_witness_program_push_length(self):
+        self.assertEqual(parse_script(b"\x00\x14" + b"\x11" * 20)["type"], "P2WPKH")
+        self.assertEqual(parse_script(b"\x00\x20" + b"\x22" * 32)["type"], "P2WSH")
+        self.assertEqual(parse_script(b"\x00\x13" + b"\x11" * 20)["type"], "NON_STANDARD")
+        self.assertEqual(parse_script(b"\x00\x21" + b"\x22" * 32)["type"], "NON_STANDARD")
+
+
     def test_op_return_parse(self):
         self.assertEqual(parse_script(OP_RETURN + b"\x00")["type"], "NULL_DATA")
         self.assertEqual(parse_script(OP_RETURN + b"\x00")["data"], b"")

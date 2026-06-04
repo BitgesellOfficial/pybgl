@@ -36,9 +36,9 @@ def parse_script(script, segwit=True):
     script = get_bytes(script)
     l = len(script)
     if segwit:
-        if l == 22 and script[0] == 0:
+        if l == 22 and script[0] == 0 and script[1] == 20:
             return {"nType": 5, "type": "P2WPKH", "reqSigs": 1, "addressHash": script[2:]}
-        if l == 34 and script[0] == 0:
+        if l == 34 and script[0] == 0 and script[1] == 32:
             return {"nType": 6, "type": "P2WSH", "reqSigs": None, "addressHash": script[2:]}
     if l == 25 and \
        script[:2] == b"\x76\xa9" and \
