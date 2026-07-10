@@ -18,7 +18,7 @@ Based on pybtc library. Current version is 3.0
 
 To install pybgl
 
-    $ git clone https://github.com/bitaps-com/pybgl
+    $ git clone https://github.com/BitgesellOfficial/pybgl
     $ cd pybgl
     $ python3 setup.py install
     
