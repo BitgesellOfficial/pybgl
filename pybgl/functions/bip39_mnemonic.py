@@ -1,6 +1,7 @@
 from pybgl.constants import *
 import time
 import hashlib
+import unicodedata
 from pybgl.functions.hash import sha256
 from pybgl.functions.shamir import split_secret, restore_secret
 from pybgl.functions.tools import int_from_bytes, get_bytes
@@ -157,7 +158,12 @@ def mnemonic_to_seed(mnemonic, passphrase="", hex=True):
     if not isinstance(passphrase, str):
         raise TypeError("mnemonic should be string")
 
-    seed = hashlib.pbkdf2_hmac('sha512', mnemonic.encode(), ("mnemonic"+passphrase).encode(), 2048)
+    # BIP-39 requires UTF-8 NFKD for both inputs before PBKDF2-HMAC-SHA512.
+    # Otherwise equivalent Unicode spellings silently derive different wallets.
+    normalized_mnemonic = unicodedata.normalize('NFKD', mnemonic)
+    normalized_passphrase = unicodedata.normalize('NFKD', passphrase)
+    seed = hashlib.pbkdf2_hmac('sha512', normalized_mnemonic.encode('utf-8'),
+                               ("mnemonic" + normalized_passphrase).encode('utf-8'), 2048)
     return seed if not hex else seed.hex()
 
 
